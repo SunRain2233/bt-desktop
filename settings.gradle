@@ -1,0 +1,23 @@
+// ============================================================================
+//  bt-desktop —— 日产 D531 极简车机桌面
+//  目标: NTDA3_BOARD_S02 / Android 4.4.3 API 19 / 1280x720
+//
+//  与 bt-hsae-probe(蓝牙歌词) 完全独立的第二个 App:
+//     包名 com.btprobe.desktop
+//     两者通过广播协作, 互不覆盖、互不影响
+// ============================================================================
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        gradlePluginPortal()
+        maven { url 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public' }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'bt-desktop'
+include ':app'
+
+rootProject.buildFileName = 'build.gradle'

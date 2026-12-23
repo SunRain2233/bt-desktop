@@ -1,0 +1,47 @@
+// 顶层构建脚本
+buildscript {
+    repositories {
+        // 国内镜像优先, 保证在国内网络下也能拉到 AGP
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public' }
+        maven { url 'https://repo.huaweicloud.com/repository/maven' }
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // AGP 4.2.2 的最后支持范围: Gradle 6.7.1 + JDK 8~15
+        //   * 仍然支持 minSdkVersion 19 (Google 从 AGP 7.0 / 8.0 起才逐步放弃 <21)
+        //   * 生成的 APK 默认签 v1(JAR) + v2(APK Signature Scheme v2)
+        //   * Android 4.4 只认 v1 签名, 因此 app/build.gradle 里强制 v1SigningEnabled true
+        // 如需升级: AGP 7.4.2 + Gradle 7.6.x + JDK 11/17 也可以, 但老设备兼容性没有任何好处
+        classpath 'com.android.tools.build:gradle:4.2.2'
+    }
+}
+
+// 依赖仓库。注意: 这里必须用 allprojects{} 而不是 settings.gradle 里的
+// dependencyResolutionManagement{} —— 后者是 Gradle 6.8 才有的 API, 本工程锁 6.7.1。
+allprojects {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public' }
+        maven { url 'https://repo.huaweicloud.com/repository/maven' }
+        google()
+        mavenCentral()
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}
+
+tasks.register('printToolchain') {
+    doLast {
+        println "Gradle  : ${gradle.gradleVersion}"
+        println "Java    : ${System.getProperty('java.version')}  (${System.getProperty('java.home')})"
+        println "Project : ${rootProject.projectDir}"
+    }
+}

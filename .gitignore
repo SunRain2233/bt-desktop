@@ -1,0 +1,32 @@
+# 构建产物
+build/
+.gradle/
+local.properties
+
+# 编辑器 / 临时文件
+.idea/
+*.iml
+*.bak
+*.orig
+*.rej
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+
+# 签名密钥 —— 绝对不要提交
+keystore/
+*.jks
+*.keystore
+
+# 运行日志
+logdata/
+*.log
+
+# 发布物 / 备份（用 GitHub Releases 发布 APK）
+dist/
+backup/
+*.apk
+
+# 测试输出
+tools/match_regression.txt

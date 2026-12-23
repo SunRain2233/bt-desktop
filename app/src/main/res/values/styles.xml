@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 全屏 + 无标题: 车机状态栏由桌面自己画(时钟/日期) -->
+    <style name="DesktopTheme" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg_screen</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

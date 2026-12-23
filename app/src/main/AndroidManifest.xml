@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bt-desktop —— 日产 D531 极简车机桌面（v1.0 自带歌词引擎）
+
+  ★ v1.0 起本 App 是"单包自足"的:
+      蓝牙歌词抓取(AnwSDK 只读轮询) + 悬浮窗 + 全部设置 都编译在本包里,
+      不再需要另一个 App, 也不用先手动打开谁 —— 桌面起来服务就起来。
+
+  ★ 注册为 HOME, 但安装后【不会】自动成为默认桌面:
+      按 Home 键时系统会让你选"仅一次 / 始终"。
+      设置抽屉里有"回原厂桌面"按钮作为逃生舱。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.btprobe.desktop"
+    android:versionCode="2"
+    android:versionName="1.0.0">
+
+    <!-- 前台常驻服务 -->
+    <!-- 悬浮歌词 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 前台常驻服务 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 在线完整歌词(酷狗/网易云) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 日志落盘(API 19 写 getExternalFilesDir 需要) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <!-- 蓝牙状态只读展示 -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <application
+        android:hardwareAccelerated="true"
+        android:name=".App"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_desktop"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/DesktopTheme">
+
+        <activity
+            android:name=".DesktopActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="stateAlwaysHidden">
+
+            <!-- ① 作为桌面: 按 Home 键时可以选到本应用 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- ② 同时作为普通应用出现在应用列表里 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 歌词抓取 + 悬浮窗服务 -->
+        <service
+            android:name=".ProbeService"
+            android:enabled="true"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

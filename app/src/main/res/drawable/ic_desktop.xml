@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面图标: 深色圆角底 + 2x2 宫格 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 底板 -->
+    <path
+        android:fillColor="#FF161922"
+        android:pathData="M10,2 L38,2 A8,8 0 0 1 46,10 L46,38 A8,8 0 0 1 38,46 L10,46 A8,8 0 0 1 2,38 L2,10 A8,8 0 0 1 10,2 Z" />
+
+    <!-- 四个格子 -->
+    <path
+        android:fillColor="#FF3B82F6"
+        android:pathData="M9,9 h13 v13 h-13 z" />
+    <path
+        android:fillColor="#FF8E95A9"
+        android:pathData="M26,9 h13 v13 h-13 z" />
+    <path
+        android:fillColor="#FF8E95A9"
+        android:pathData="M9,26 h13 v13 h-13 z" />
+    <path
+        android:fillColor="#FF8E95A9"
+        android:pathData="M26,26 h13 v13 h-13 z" />
+</vector>
