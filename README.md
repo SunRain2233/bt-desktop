@@ -1,6 +1,8 @@
 # bt-desktop
 
-为 2019 款日产车机（HSAE NTDA3 平台，Android 4.4.3 / API 19 / 1280×672）写的蓝牙歌词桌面。
+**日产 NTDA3 车机蓝牙歌词桌面** —— 2019 款日产轩逸（Sylphy）车机，HSAE NTDA3 平台，Android 4.4.3 / API 19 / 1280×672。
+
+Bluetooth lyric desktop for the 2019 Nissan Sylphy head unit (HSAE NTDA3 platform, Android 4.4.3).
 
 纯原生 Java，零第三方依赖（不使用 AndroidX / support 库），只有一个 Activity 加一个前台服务。
 
