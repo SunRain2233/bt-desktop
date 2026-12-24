@@ -1,6 +1,6 @@
 # bt-desktop
 
-**日产 NTDA3 车机蓝牙歌词桌面** —— 2019 款日产轩逸（Sylphy）车机，HSAE NTDA3 平台，Android 4.4.3 / API 19 / 1280×672。
+**日产 NTDA3 车机蓝牙歌词桌面** —— 2019 款日产轩逸智联款（Sylphy）车机，HSAE NTDA3 平台，Android 4.4.3 / API 19 / 1280×672。
 
 Bluetooth lyric desktop for the 2019 Nissan Sylphy head unit (HSAE NTDA3 platform, Android 4.4.3).
 
@@ -25,6 +25,8 @@ Bluetooth lyric desktop for the 2019 Nissan Sylphy head unit (HSAE NTDA3 platfor
 - **诊断日志**：写在 `Android/data/com.btprobe.desktop/files/btprobe/`，文件数 / 总大小都有上限（12 个 / 4MB）
 
 ## 截图
+
+第一张为实机运行页面，第二三张为平板安装后的功能展示截图。
 
 <img width="4080" height="3060" alt="1798122753464" src="https://github.com/user-attachments/assets/08fe4783-8402-487e-8082-1bf75851657f" />
 <img width="3008" height="1880" alt="Screenshot_2026-12-24-22-36-41-942_com btprobe desktop" src="https://github.com/user-attachments/assets/a76e1cab-41f2-4f27-aee7-a3eeff696622" />
