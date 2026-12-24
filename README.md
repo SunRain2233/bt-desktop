@@ -26,13 +26,15 @@ Bluetooth lyric desktop for the 2019 Nissan Sylphy head unit (HSAE NTDA3 platfor
 
 ## 截图
 
-> 待补充。
+<img width="4080" height="3060" alt="1798122753464" src="https://github.com/user-attachments/assets/08fe4783-8402-487e-8082-1bf75851657f" />
+<img width="3008" height="1880" alt="Screenshot_2026-12-24-22-36-41-942_com btprobe desktop" src="https://github.com/user-attachments/assets/a76e1cab-41f2-4f27-aee7-a3eeff696622" />
+<img width="3008" height="1880" alt="Screenshot_2026-12-24-22-36-44-522_com btprobe desktop" src="https://github.com/user-attachments/assets/9e9012c0-6d0b-4a0a-8a2a-d81a2e837d7b" />
 
 ## 兼容性
 
 | 项 | 说明 |
 |---|---|
-| 设备 | 2019 款日产（NTDA3_BOARD_S02 / NTDA3_P350），HSAE 车机 |
+| 设备 | 2019 款日产轩逸智联款（NTDA3_BOARD_S02 / NTDA3_P350），HSAE 车机 |
 | 系统 | Android 4.4.3（API 19） |
 | 分辨率 | 1280×672，密度 1.0 |
 | 依赖 | `minSdkVersion 19`、`targetSdkVersion 19`，纯 Java 7 |
